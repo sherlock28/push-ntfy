@@ -1,0 +1,13 @@
+services:
+  database:
+    image: postgres:14
+    restart: always
+    ports:
+      - 5432:5432
+    env_file:
+      - ./postgres/postgres.env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  
+volumes:
+  pgdata:

@@ -1,0 +1,50 @@
+@FirebasePushApi_HostAddress = http://localhost:5000
+@userId = 0198e093-3d38-7e8f-91af-95bf3d047a29
+
+### Register Device Token
+POST {{FirebasePushApi_HostAddress}}/api/notifications/register-token
+Content-Type: application/json
+Accept: application/json
+
+{
+  "userId": "0198e093-3d38-7e8f-91af-95bf3d047a29",
+  "deviceToken": "your_device_token_here"
+}
+
+###
+
+### Send Notification to User
+POST {{FirebasePushApi_HostAddress}}/api/notifications/send
+Content-Type: application/json
+Accept: application/json
+
+{
+  "userId": "0198e093-3d38-7e8f-91af-95bf3d047a29",
+  "title": "Test Notification",
+  "body": "This is a test notification."
+}
+
+###
+
+### Create User
+POST {{FirebasePushApi_HostAddress}}/api/users
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "newuser"
+}
+
+###
+
+### Get User By Id
+GET {{FirebasePushApi_HostAddress}}/api/users/{{userId}}
+Accept: application/json
+
+###
+
+### Delete User
+DELETE {{FirebasePushApi_HostAddress}}/api/users/{{userId}}
+Accept: application/json
+
+###
